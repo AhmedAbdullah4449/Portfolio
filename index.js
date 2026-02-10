@@ -40,6 +40,19 @@ const opentab = (name) => {
     document.getElementById(name).classList.add("active-tab")
 }
 
+document.getElementById('exp-toggle-btn').addEventListener('click', function() {
+    if(this.innerText === "Previous") {
+        document.querySelectorAll('.exp-page1').forEach(el => el.style.display = 'list-item');
+        document.querySelectorAll('.exp-page2').forEach(el => el.style.display = 'none');
+        this.innerText = "Show More";
+        return;
+    } 
+    document.querySelectorAll('.exp-page1').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.exp-page2').forEach(el => el.style.display = 'list-item');
+    this.innerText = "Previous";
+});
+
+
 // function type_word() {
 //     if (index < char.length) {
 //         if (char[index] == '*') {
